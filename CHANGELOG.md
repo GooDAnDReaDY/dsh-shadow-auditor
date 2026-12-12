@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.2.43
+
+### Changed
+- `lib/guards/command.js` split from 944 into a dispatcher (376) plus `guards/command/patterns.js`,
+  `regex-safety.js`, `normalize.js`, `url-creds.js`, `paths.js`, `machine-leaving.js` (#245).
+- `lib/system-audit.js` split from 808 into an orchestrator (176) plus `system/{placeholders,config,env,deps,network,sessions,plugins}.js` (#245).
+- Rule tables, matching order and every exported name are unchanged; `lib/client.js` stays a single bundle by design.
+
+### Tests
+- Added `test/line-budget-245.test.mjs`: no server module above 800 lines, and thin entry points for both facades.
+
+## 0.2.42
+
+### Fixed
+- Session mask maps are no longer restored silently: `startHydration()`/`ensureHydrated()` track the first restore, failures are reported to the caller and logged once (#243).
+- `agent/pre-step`, `tools/post-execute` and `/shadow-auditor restore` await the restore before stripping, so a placeholder created early can no longer collide with the stored map (#243).
+- `recordGuardHit()` reports failed audit writes through the plugin logger instead of discarding them; the three client `fetch` chains log their errors too (#243).
+- Diff-scan cache is now tied to the installed build: `setRulesetVersion()` runs on apply, settings changes call `clearDiffScanCache()`, and `/dsh-shadow-auditor/audit` exposes `diffCacheSize` (#244).
+- Risk bucketing uses the shared `isBorderlineScore()` predicate instead of a duplicated inline range (#244).
+
+### Tests
+- Added `test/hydration-and-cache-243-244.test.mjs`: restore failure visible, no placeholder collision, migration failure logged, cache observable and invalidated, borderline bucketing, version identity.
+
 ## [0.2.41] - 2026-11-14
 
 ### Web UI & Accessibility

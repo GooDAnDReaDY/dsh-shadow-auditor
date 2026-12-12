@@ -402,8 +402,22 @@ graph TD
 - Enforces warning threshold at 250 KB (`WARN_LIMIT`).
 - Fails the test suite immediately if any `.tgz` exists in the repository root.
 
+## Session mask hydration and diff cache (#243, #244)
 
+- Every `StripperRegistry` tracks the first restore per session (`startHydration`). `ensureHydrated(sessionId)`
+  resolves to `{ ok, error }`, never rejects, and logs a failed restore once.
+- `agent/pre-step`, `tools/post-execute` and `/shadow-auditor restore` await `ensureHydrated()` before masking,
+  so a placeholder created before the restore cannot collide with the stored map.
+- Audit-record and client-fetch failures are logged; background writes never vanish silently.
+- The diff-scan cache identity follows the installed package version (`setRulesetVersion(packageVersion())`),
+  settings changes call `clearDiffScanCache()`, and `/dsh-shadow-auditor/audit` reports `diffCacheSize`.
+- Risk bucketing uses `isBorderlineScore()`; the 40–79 range is the single definition of "borderline".
 
+## Module layout (#245)
 
-
-
+- `lib/guards/command.js` is the facade: `findDangerous`, `checkStage` and the guard checks. Rule tables live in
+  `guards/command/patterns.js`; containment in `paths.js`; guarded regex in `regex-safety.js`; unicode
+  normalisation in `normalize.js`; URL/base64 inspection in `url-creds.js`; machine-leaving shapes in
+  `machine-leaving.js`.
+- `lib/system-audit.js` orchestrates collectors from `lib/system/*`; each collector owns one audit scope.
+- No server module exceeds 800 lines; `lib/client.js` is the only agreed exemption.

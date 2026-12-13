@@ -421,3 +421,16 @@ graph TD
   `machine-leaving.js`.
 - `lib/system-audit.js` orchestrates collectors from `lib/system/*`; each collector owns one audit scope.
 - No server module exceeds 800 lines; `lib/client.js` is the only agreed exemption.
+
+## Доступ к журналу аудита (#249)
+
+Токен больше не читается из `ctx.webServer.token`: такого члена у сервиса веб-сервера нет ни в 0.2.x, ни в 0.3.x, поэтому сравнение шло с `undefined` и токен-путь был мёртв, а ошибка не диагностировалась.
+
+Осознанное решение:
+
+- **локальный доступ** — `/dsh-shadow-auditor/audit`, `/events`, `/export` доступны процессам на loopback при `Sec-Fetch-Site: same-origin`; это контур доверия ядра, а не аутентификация;
+- **удалённый доступ** — только с bearer/cookie-токеном из `DSH_AUTH_TOKEN` (или legacy `DSH_TOKEN`); при заданном токене удалённый запрос с верным токеном допускается;
+- **без токена** — удалённый вызов отклоняется; плагин пишет однократное предупреждение, что токен-путь недоступен, а не деградирует молча;
+- cross-site отклоняется всегда.
+
+Тесты: `test/token-trust.test.mjs` (с токеном / без токена / loopback / LAN / cross-site).

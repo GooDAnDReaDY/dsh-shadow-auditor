@@ -1,3 +1,13 @@
+## 0.2.47 (2026-12-19)
+
+- DSH 0.3 Desktop (#253): HTTP routes and one-click updater honor the admitted owner Peer from DSH 0.3 WebServer for shell-forwarded requests; legacy token/loopback checks remain.
+- Hygiene (#254): replaced 15 silent void-catch blocks with noteSuppressed debug logging.
+- Tests: added Desktop peer cases.
+
+## 0.2.46 (2026-12-14)
+
+- Fix: peer-????????? dsh-tools, dsh-settings, dsh-host-webserver ???????? ????? 0.3-arm; ?? DSH 0.3.0-rc.2 ????? ?????? ?? ????????????.
+
 ## 0.2.45 (2026-12-13)
 
 - Fix: токен для проверки доверия больше не берётся из `ctx.webServer.token` — такого члена у сервиса веб-сервера нет в 0.2.x и 0.3.x, поэтому токен-путь был мёртв (`undefined`), а ошибка не диагностировалась. Источник — `DSH_AUTH_TOKEN` / `DSH_TOKEN` (Fixes: #249).

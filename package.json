@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-shadow-auditor",
-  "version": "0.2.47",
+  "version": "0.2.48",
   "description": "DSH plugin for background security audits, secret leakage detection, and command safety",
   "type": "module",
   "main": "lib/index.js",
@@ -16,13 +16,16 @@
     "README.md",
     "LICENSE",
     "README.ru.md",
-    "README.zh.md"
+    "README.zh.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "scripts": {
     "clean:pack": "node scripts/clean-pack.mjs",
     "prepack": "node scripts/clean-pack.mjs",
     "pack:check": "node scripts/pack-check.mjs",
-    "test": "node scripts/pack-check.mjs && node --test test/*.test.mjs"
+    "test": "node scripts/pack-check.mjs && node --test test/*.test.mjs",
+    "check:self": "node scripts/dsh-plugin-check.mjs --root ."
   },
   "keywords": [
     "dsh",
@@ -34,7 +37,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GooDAnDReaDY/dsh-shadow-auditor.git"
+    "url": "https://github.com/GooDAnDReaDY/dsh-shadow-auditor.git"
   },
   "homepage": "https://github.com/GooDAnDReaDY/dsh-shadow-auditor#readme",
   "bugs": {
@@ -65,6 +68,7 @@
     "@deepseek-ai/schemastery": "^3.18.4"
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
+    "node": ">=22"
   }
 }

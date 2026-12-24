@@ -1,5 +1,7 @@
 # DESIGN.md — @goodandready/dsh-shadow-auditor
 
+Version: 0.2.48
+
 ## Product / Purpose
 - Назначение: Фоновый аудит безопасности, детект утечек секретов в коде/дифах, защита от разрушительных шелл-команд, эксфильтрации данных и шлюз безопасности кода (Code-Security Diff Gate) в DeepSeek Harness (DSH).
 - Аудитория: Разработчики и администраторы инсталляций DeepSeek Harness.

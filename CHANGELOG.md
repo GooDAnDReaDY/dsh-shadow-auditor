@@ -1,3 +1,9 @@
+## 0.2.49 (2026-12-27)
+
+### Compatibility
+- DSH `0.4.0-rc.1`: `engines.dsh` and DSH `@deepseek-ai/dsh-*` peer ranges extended with `>=0.4.0-rc.1 <0.5.0-0` while preserving 0.2/0.3 support (#259).
+- Verified DSH 0.4 runtime/UI contracts and added semver regression coverage.
+
 ## [0.2.48] - 2026-12-24
 
 ### Added
